@@ -1,79 +1,59 @@
-name: Deploy Cloud-Native Profile Platform
+name: Deploy Frontend
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'frontend/**'
+  workflow_dispatch:
 
-# Required for OIDC
 permissions:
   id-token: write
   contents: read
 
+concurrency:
+  group: portfolio-frontend-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
+    env:
+      SITE_BUCKET: ${{ secrets.S3_BUCKET_NAME }}
+      DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+
     steps:
-      # -------------------------
-      # 1️⃣ Checkout repository
-      # -------------------------
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # -------------------------
-      # 2️⃣ Clear any old AWS credentials
-      # (Defensive cleanup)
-      # -------------------------
-      - name: Clear legacy AWS credentials
+      - name: Validate configuration
         run: |
-          unset AWS_ACCESS_KEY_ID
-          unset AWS_SECRET_ACCESS_KEY
-          unset AWS_SESSION_TOKEN
+          test -s frontend/index.html
+          test -n "$SITE_BUCKET"
+          test -n "$DISTRIBUTION_ID"
 
-      # -------------------------
-      # 3️⃣ Configure AWS using OIDC
-      # -------------------------
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
 
-      # -------------------------
-      # 4️⃣ Setup Terraform CLI
-      # -------------------------
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-
-      # -------------------------
-      # 5️⃣ Terraform Init
-      # -------------------------
-      - name: Terraform Init
-        run: |
-          cd infra
-          terraform init -reconfigure
-
-      # -------------------------
-      # 6️⃣ Terraform Apply (Infrastructure)
-      # -------------------------
-      - name: Terraform Apply
-        run: |
-          cd infra
-          terraform apply -auto-approve
-
-      # -------------------------
-      # 7️⃣ Deploy frontend to S3
-      # -------------------------
       - name: Deploy frontend to S3
         run: |
-          aws s3 sync frontend/ s3://www.awsbenshehab.net --delete
+          aws s3 sync frontend/ "s3://${SITE_BUCKET}" \
+            --exclude ".DS_Store" \
+            --only-show-errors
 
-      # -------------------------
-      # 8️⃣ Invalidate CloudFront cache
-      # -------------------------
       - name: Invalidate CloudFront cache
         run: |
           aws cloudfront create-invalidation \
-            --distribution-id E3E9MYUT3LC84K \
-            --paths "/*"
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*" \
+            --query 'Invalidation.Status' \
+            --output text
+
+      - name: Website smoke test
+        run: curl -fsSI -o /dev/null https://awsbenshehab.net
