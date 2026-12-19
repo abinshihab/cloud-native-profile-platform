@@ -1,0 +1,56 @@
+name: Terraform Infrastructure Plan
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    env:
+      TF_IN_AUTOMATION: 'true'
+
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Terraform Init
+        run: terraform init -input=false -reconfigure
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: |
+          set +e
+          terraform plan -input=false -no-color \
+            -detailed-exitcode \
+            > "$RUNNER_TEMP/terraform-plan.log" 2>&1
+          result=$?
+          set -e
+
+          case "$result" in
+            0) echo "No infrastructure changes required." ;;
+            2) echo "Changes detected. Review before apply." ;;
+            *) echo "Terraform plan failed."; exit 1 ;;
+          esac
