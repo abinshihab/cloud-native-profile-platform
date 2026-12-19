@@ -1,19 +1,34 @@
+# macOS
+.DS_Store
+
 # Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+.terraform.tfstate.lock.info
 crash.log
+crash.*.log
 
-# Mac
-.DS_Store
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Credentials and private keys
+.aws/
+*.pem
+*.key
+
+# DNS backups
+*-dns-backup.json
 
 # Python
 __pycache__/
 *.pyc
 
-# Node (لو استخدمت مستقبلاً)
+# Node.js
 node_modules/
-
-*.tfstate
-*.tfstate.backup
-.terraform/
