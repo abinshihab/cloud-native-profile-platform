@@ -7,6 +7,7 @@ resource "aws_cloudfront_origin_access_control" "oac" {
 }
 
 resource "aws_cloudfront_distribution" "cdn" {
+  aliases             = ["awsbenshehab.net"]
   enabled             = true
   comment             = "${var.project_name} CDN"
   default_root_object = "index.html"
@@ -44,7 +45,9 @@ resource "aws_cloudfront_distribution" "cdn" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = "arn:aws:acm:us-east-1:991731688366:certificate/b36a6605-870c-4b47-a1d0-35214b7e5746"
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 }
 
