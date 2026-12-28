@@ -10,7 +10,7 @@
 
   <meta name="theme-color" content="#0f172a" />
   <link rel="preconnect" href="https://api.awsbenshehab.net" crossorigin />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=architecture-2" />
 </head>
 
 <body>
@@ -87,10 +87,167 @@
 
 <section id="projects" class="section">
   <h3>Signature Projects</h3>
-  <div class="card">
-    <h4>Cloud-Native Profile Platform</h4>
-    <p>Serverless architecture deployed with Terraform, CloudFront & HTTPS.</p>
-    <p class="tech">AWS · CloudFront · Lambda · DynamoDB · Terraform</p>
+
+  <div class="projects-grid">
+
+    <article class="card project-card">
+      <p class="project-type">Live Portfolio</p>
+      <h4>Cloud-Native Profile Platform</h4>
+
+      <a class="project-architecture"
+         href="/assets/architecture/portfolio-aws-architecture.png"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <img src="/assets/architecture/portfolio-aws-architecture.png"
+             alt="AWS serverless portfolio architecture and CI/CD workflow"
+             loading="lazy"
+             width="420" style="max-width:100%; height:auto;"
+             height="252" />
+
+        <span>View Full Architecture</span>
+      </a>
+
+      <p class="project-description">
+        Designed and deployed a secure serverless portfolio
+        using AWS, Infrastructure as Code, and automated
+        CI/CD workflows.
+      </p>
+
+      <ul class="project-highlights">
+        <li>Private S3 origin with CloudFront OAC</li>
+        <li>API Gateway, Lambda and DynamoDB</li>
+        <li>GitHub Actions with OIDC authentication</li>
+        <li>Custom domain, HTTPS and Terraform automation</li>
+      </ul>
+
+      <p class="tech">
+        AWS · Terraform · CloudFront · GitHub Actions
+      </p>
+
+      <a class="project-link"
+         href="https://github.com/abinshihab/cloud-native-profile-platform"
+         target="_blank"
+         rel="noopener noreferrer">
+        View GitHub Repository
+      </a>
+    </article>
+
+    <article class="card project-card">
+
+  <p class="project-type">AI-Powered Incident Response Demo</p>
+
+  <h4>Cloud Operations MCP Agent</h4>
+
+  <a class="project-architecture"
+     href="/assets/architecture/cloud-ops-mcp-architecture.png"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <img src="/assets/architecture/cloud-ops-mcp-architecture.png"
+         alt="AWS Bedrock and MCP architecture with human-approved ECS rollback"
+         loading="lazy"
+         width="420"
+         height="280"
+         style="max-width:100%; height:auto;" />
+
+    <span>View Full Architecture</span>
+  </a>
+
+  <p class="project-description">
+    Built an AI-assisted incident-response demonstration
+    integrating Amazon Bedrock, Python and MCP tools to
+    investigate faulty AWS application deployments and
+    support controlled recovery.
+  </p>
+
+  <ul class="project-highlights">
+    <li>Amazon Bedrock with Nova Lite and FastMCP</li>
+    <li>CloudWatch, ALB and ECS incident investigation</li>
+    <li>Human approval before remediation</li>
+    <li>Operator-triggered ECS rollback and recovery validation</li>
+    <li>Terraform-based demo infrastructure</li>
+  </ul>
+
+  <p class="tech">
+    AWS Bedrock · MCP · Python · ECS · CloudWatch · Terraform
+  </p>
+
+  <a class="project-link"
+     href="https://github.com/abinshihab/cloud-ops-agent-mcp"
+     target="_blank"
+     rel="noopener noreferrer">
+    View GitHub Repository
+  </a>
+
+</article>
+
+    <article class="card project-card">
+      <p class="project-type">Client Project</p>
+      <h4>Engineering Consultancy Platform</h4>
+<a href="/assets/architecture/azure-consultancy-architecture.png"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="display:block; max-width:420px; margin:16px 0;">
+    <img src="/assets/architecture/azure-consultancy-architecture.png"
+         alt="Azure Engineering Consultancy Architecture"
+         loading="lazy"
+         style="width:100%; height:auto; border-radius:12px;">
+    <span>View Full Architecture</span>
+</a>
+
+
+      <p class="project-description">
+        Designed and delivered cloud infrastructure for a
+        business application supporting engineering consultancy
+        and project management workflows.
+      </p>
+
+      <ul class="project-highlights">
+        <li>Azure virtual machines and network security</li>
+        <li>Containerized application deployment</li>
+        <li>PostgreSQL and Azure Files integration</li>
+        <li>Infrastructure operations and deployment support</li>
+      </ul>
+
+      <p class="tech">
+        Azure · Docker · React · Node.js · PostgreSQL
+      </p>
+    </article>
+
+    <article class="card project-card">
+      <p class="project-type">Hands-on Engineering Lab</p>
+      <h4>8-Week DevOps Platform Engineering Challenge</h4>
+<a href="/assets/architecture/devops-platform-architecture.png"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="display:block; max-width:420px; margin:16px 0;">
+    <img src="/assets/architecture/devops-platform-architecture.png"
+         alt="AWS DevOps Platform Architecture"
+         loading="lazy"
+         style="width:100%; height:auto; border-radius:12px;">
+    <span>View Full Architecture</span>
+</a>
+
+
+      <p class="project-description">
+        Built a multi-tier AWS infrastructure environment
+        to demonstrate repeatable provisioning, CI/CD,
+        monitoring and high-availability architecture.
+      </p>
+
+      <ul class="project-highlights">
+        <li>VPC, public and private subnets</li>
+        <li>Load balancing and Auto Scaling</li>
+        <li>RDS Multi-AZ database architecture</li>
+        <li>Jenkins pipelines and Terraform provisioning</li>
+      </ul>
+
+      <p class="tech">
+        AWS · Terraform · Jenkins · RDS · CloudWatch
+      </p>
+    </article>
+
   </div>
 </section>
 
