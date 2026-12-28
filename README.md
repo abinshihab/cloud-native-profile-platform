@@ -99,4 +99,3 @@ AWS Community Builder | AWS User Group Leader – Abu Dhabi
 - Website: https://awsbenshehab.net
 - GitHub: https://github.com/abinshihab
 - AWS Community: https://builder.aws.com/community/@binshehab?tab=badges
-
