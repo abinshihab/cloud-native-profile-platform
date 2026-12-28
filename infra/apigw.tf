@@ -8,7 +8,9 @@ resource "aws_apigatewayv2_api" "visitor_api" {
 
   cors_configuration {
     allow_origins = [
-      "https://d2owoibyqwgf10.cloudfront.net"
+      "https://d2owoibyqwgf10.cloudfront.net",
+      "https://awsbenshehab.net",
+      "https://awsbenshehab.net"
     ]
     allow_methods = ["GET"]
     allow_headers = ["*"]
