@@ -230,3 +230,70 @@ a { color:#22c55e; text-decoration:none; }
 .cert-verify:hover {
   opacity: 0.8;
 }
+
+
+/* PROJECTS SHOWCASE */
+
+#projects .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+#projects .project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+}
+
+#projects .project-type {
+  color: #22c55e;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+#projects .project-card h4 {
+  font-size: 1.25rem;
+  color: #f1f5f9;
+  line-height: 1.4;
+}
+
+#projects .project-description {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+#projects .project-highlights {
+  padding-left: 20px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+#projects .project-highlights li {
+  margin-bottom: 6px;
+}
+
+#projects .project-card .tech {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(34,197,94,0.12);
+}
+
+#projects .project-link {
+  display: inline-block;
+  color: #22c55e;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+#projects .project-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  #projects .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
