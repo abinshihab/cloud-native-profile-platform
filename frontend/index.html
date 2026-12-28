@@ -10,7 +10,7 @@
 
   <meta name="theme-color" content="#0f172a" />
   <link rel="preconnect" href="https://api.awsbenshehab.net" crossorigin />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=architecture-2" />
 </head>
 
 <body>
@@ -94,6 +94,20 @@
       <p class="project-type">Live Portfolio</p>
       <h4>Cloud-Native Profile Platform</h4>
 
+      <a class="project-architecture"
+         href="/assets/architecture/portfolio-aws-architecture.png"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <img src="/assets/architecture/portfolio-aws-architecture.png"
+             alt="AWS serverless portfolio architecture and CI/CD workflow"
+             loading="lazy"
+             width="420" style="max-width:100%; height:auto;"
+             height="252" />
+
+        <span>View Full Architecture</span>
+      </a>
+
       <p class="project-description">
         Designed and deployed a secure serverless portfolio
         using AWS, Infrastructure as Code, and automated
@@ -120,26 +134,53 @@
     </article>
 
     <article class="card project-card">
-      <p class="project-type">AIOps Proof of Concept</p>
-      <h4>CloudMind AI Operations Assistant</h4>
 
-      <p class="project-description">
-        Developed an AI-assisted cloud operations prototype
-        to investigate infrastructure events and explore
-        intelligent incident remediation.
-      </p>
+  <p class="project-type">AI-Powered Incident Response Demo</p>
 
-      <ul class="project-highlights">
-        <li>AI-assisted operational analysis with Amazon Bedrock</li>
-        <li>CloudWatch metrics and infrastructure monitoring</li>
-        <li>Event-driven automation with AWS Lambda</li>
-        <li>Incident investigation and remediation workflows</li>
-      </ul>
+  <h4>Cloud Operations MCP Agent</h4>
 
-      <p class="tech">
-        AWS Bedrock · Lambda · CloudWatch · EventBridge
-      </p>
-    </article>
+  <a class="project-architecture"
+     href="/assets/architecture/cloud-ops-mcp-architecture.png"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    <img src="/assets/architecture/cloud-ops-mcp-architecture.png"
+         alt="AWS Bedrock and MCP architecture with human-approved ECS rollback"
+         loading="lazy"
+         width="420"
+         height="280"
+         style="max-width:100%; height:auto;" />
+
+    <span>View Full Architecture</span>
+  </a>
+
+  <p class="project-description">
+    Built an AI-assisted incident-response demonstration
+    integrating Amazon Bedrock, Python and MCP tools to
+    investigate faulty AWS application deployments and
+    support controlled recovery.
+  </p>
+
+  <ul class="project-highlights">
+    <li>Amazon Bedrock with Nova Lite and FastMCP</li>
+    <li>CloudWatch, ALB and ECS incident investigation</li>
+    <li>Human approval before remediation</li>
+    <li>Operator-triggered ECS rollback and recovery validation</li>
+    <li>Terraform-based demo infrastructure</li>
+  </ul>
+
+  <p class="tech">
+    AWS Bedrock · MCP · Python · ECS · CloudWatch · Terraform
+  </p>
+
+  <a class="project-link"
+     href="https://github.com/abinshihab/cloud-ops-agent-mcp"
+     target="_blank"
+     rel="noopener noreferrer">
+    View GitHub Repository
+  </a>
+
+</article>
 
     <article class="card project-card">
       <p class="project-type">Client Project</p>
